@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Post Maker - Sasindu.tech</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Sasindu.tech</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="birthday-maker.html" class="active">Birthday Maker</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="birthday-maker">
+            <div class="container">
+                <h1>Birthday Post Maker</h1>
+                <p>Upload your photo and create a personalized birthday post!</p>
+                
+                <div class="maker-container">
+                    <div class="upload-section">
+                        <h3>Step 1: Upload Your Photo</h3>
+                        <div class="upload-area" id="uploadArea">
+                            <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                            <div class="upload-content">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7,10 12,15 17,10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <p>Click to upload or drag and drop</p>
+                                <small>PNG, JPG up to 10MB</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="template-section">
+                        <h3>Step 2: Choose Template</h3>
+                        <div class="template-gallery">
+                            <div class="template-item active" data-template="Blue Simple Happy Birthday Instagram Post (3).png">
+                                <img src="templates/Blue Simple Happy Birthday Instagram Post (3).png" alt="Blue Birthday Template" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%233b82f6%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22white%22>Blue Birthday</text></svg>'">
+                                <div class="template-overlay">
+                                    <span>Blue Birthday Frame</span>
+                                </div>
+                            </div>
+                            <div class="template-item" data-template="template2.png">
+                                <img src="templates/template2.png" alt="Birthday Template 2" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23e0e0e0%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22>Template 2</text></svg>'">
+                                <div class="template-overlay">
+                                    <span>Birthday Frame 2</span>
+                                </div>
+                            </div>
+                            <div class="template-item" data-template="template3.png">
+                                <img src="templates/template3.png" alt="Birthday Template 3" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23d0d0d0%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22>Template 3</text></svg>'">
+                                <div class="template-overlay">
+                                    <span>Birthday Frame 3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="editor-section">
+                        <h3>Step 3: Position Your Photo</h3>
+                        <div class="editor-container">
+                            <div class="canvas-container">
+                                <canvas id="editorCanvas" width="600" height="600"></canvas>
+                                <div class="canvas-controls">
+                                    <button id="zoomIn">Zoom In</button>
+                                    <button id="zoomOut">Zoom Out</button>
+                                    <button id="resetPosition">Reset</button>
+                                </div>
+                            </div>
+                            <div class="position-controls">
+                                <h4>Fine Positioning</h4>
+                                <div class="control-group">
+                                    <label>X Position: <span id="xValue">0</span></label>
+                                    <input type="range" id="xPosition" min="-200" max="200" value="0">
+                                </div>
+                                <div class="control-group">
+                                    <label>Y Position: <span id="yValue">0</span></label>
+                                    <input type="range" id="yPosition" min="-200" max="200" value="0">
+                                </div>
+                                <div class="control-group">
+                                    <label>Scale: <span id="scaleValue">1.0</span></label>
+                                    <input type="range" id="scaleSlider" min="0.1" max="3" step="0.1" value="1">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="download-section">
+                        <h3>Step 4: Download Your Creation</h3>
+                        <button id="downloadBtn" class="download-button" disabled>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7,10 12,15 17,10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download Birthday Post
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sasindu.tech. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="birthday-maker.js"></script>
+</body>
+</html>

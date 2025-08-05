@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deploy to GitHub Pages</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .step {
+            background: #f5f5f5;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+        }
+        code {
+            background: #e8e8e8;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        .command {
+            background: #2d3748;
+            color: #68d391;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>How to Deploy Your Birthday Post Maker to GitHub Pages</h1>
+    
+    <div class="step">
+        <h3>Step 1: Initialize Git Repository</h3>
+        <p>Open PowerShell in your project directory and run:</p>
+        <div class="command">git init</div>
+        <div class="command">git add .</div>
+        <div class="command">git commit -m "Initial commit - Birthday Post Maker"</div>
+    </div>
+
+    <div class="step">
+        <h3>Step 2: Create GitHub Repository</h3>
+        <p>1. Go to <a href="https://github.com/new" target="_blank">GitHub.com</a> and create a new repository</p>
+        <p>2. Name it something like <code>birthday-post-maker</code> or <code>sasindu-tech-website</code></p>
+        <p>3. Don't initialize with README (we already have one)</p>
+    </div>
+
+    <div class="step">
+        <h3>Step 3: Connect Local Repository to GitHub</h3>
+        <p>Replace <code>YOUR_USERNAME</code> and <code>YOUR_REPO_NAME</code> with your actual GitHub details:</p>
+        <div class="command">git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git</div>
+        <div class="command">git branch -M main</div>
+        <div class="command">git push -u origin main</div>
+    </div>
+
+    <div class="step">
+        <h3>Step 4: Enable GitHub Pages</h3>
+        <p>1. Go to your repository on GitHub</p>
+        <p>2. Click on <strong>Settings</strong> tab</p>
+        <p>3. Scroll down to <strong>Pages</strong> section</p>
+        <p>4. Under <strong>Source</strong>, select <strong>Deploy from a branch</strong></p>
+        <p>5. Choose <strong>main</strong> branch and <strong>/ (root)</strong> folder</p>
+        <p>6. Click <strong>Save</strong></p>
+    </div>
+
+    <div class="step">
+        <h3>Step 5: Configure Custom Domain (sasindu.tech)</h3>
+        <p>1. In the Pages settings, add <code>sasindu.tech</code> in the Custom domain field</p>
+        <p>2. Create a <code>CNAME</code> file in your repository root with content: <code>sasindu.tech</code></p>
+        <p>3. Update your domain's DNS settings:</p>
+        <ul>
+            <li>Create a CNAME record pointing <code>www.sasindu.tech</code> to <code>YOUR_USERNAME.github.io</code></li>
+            <li>Create A records for <code>sasindu.tech</code> pointing to GitHub's IPs:
+                <ul>
+                    <li>185.199.108.153</li>
+                    <li>185.199.109.153</li>
+                    <li>185.199.110.153</li>
+                    <li>185.199.111.153</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3>Step 6: Add Your Template Images</h3>
+        <p>1. Create your birthday template PNG files</p>
+        <p>2. Name them <code>template1.png</code>, <code>template2.png</code>, <code>template3.png</code></p>
+        <p>3. Upload them to the <code>templates/</code> folder</p>
+        <p>4. Commit and push the changes:</p>
+        <div class="command">git add templates/</div>
+        <div class="command">git commit -m "Add birthday templates"</div>
+        <div class="command">git push</div>
+    </div>
+
+    <div class="step">
+        <h3>Step 7: Test Your Website</h3>
+        <p>1. Wait a few minutes for GitHub Pages to deploy</p>
+        <p>2. Visit <code>https://sasindu.tech</code> to see your main page</p>
+        <p>3. Click "Create Birthday Post" or go to <code>https://sasindu.tech/birthday-maker.html</code></p>
+        <p>4. Test the functionality with a sample image</p>
+    </div>
+
+    <h2>Adding the Birthday Maker Button to Your Existing Website</h2>
+    
+    <div class="step">
+        <h3>Option 1: If you have an existing website</h3>
+        <p>Add this button HTML wherever you want the link to appear:</p>
+        <div class="command">
+&lt;a href="birthday-maker.html" class="birthday-btn"&gt;🎂 Create Birthday Post&lt;/a&gt;
+        </div>
+        <p>And add this CSS for styling:</p>
+        <div class="command">
+.birthday-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    display: inline-block;
+    transition: transform 0.3s;
+}
+
+.birthday-btn:hover {
+    transform: translateY(-2px);
+}
+        </div>
+    </div>
+
+    <div class="step">
+        <h3>Option 2: Use the provided index.html</h3>
+        <p>If you don't have an existing website, you can use the <code>index.html</code> file we created as your homepage. It includes a professional landing page with the birthday maker feature prominently displayed.</p>
+    </div>
+
+    <h2>Troubleshooting</h2>
+    
+    <div class="step">
+        <h3>Common Issues:</h3>
+        <ul>
+            <li><strong>404 Error:</strong> Make sure file names match exactly (case-sensitive)</li>
+            <li><strong>Templates not showing:</strong> Check that PNG files are in the <code>templates/</code> folder</li>
+            <li><strong>Custom domain not working:</strong> DNS changes can take up to 24 hours</li>
+            <li><strong>HTTPS issues:</strong> Enable "Enforce HTTPS" in GitHub Pages settings</li>
+        </ul>
+    </div>
+
+    <p><strong>🎉 Congratulations! Your Birthday Post Maker is now live at sasindu.tech!</strong></p>
+</body>
+</html>

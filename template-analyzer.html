@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .analyzer {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .image-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .template-image {
+            max-width: 500px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+        }
+        .measurements {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .overlay-test {
+            position: relative;
+            display: inline-block;
+        }
+        .test-square {
+            position: absolute;
+            border: 3px solid red;
+            background: rgba(255, 0, 0, 0.2);
+        }
+        .controls {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .controls input {
+            margin: 5px;
+            padding: 5px;
+        }
+        .controls button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="analyzer">
+        <h1>Template Image Analyzer</h1>
+        <p>This tool will help us find the exact square measurements in your template.</p>
+        
+        <div class="image-container">
+            <div class="overlay-test">
+                <img id="templateImage" src="templates/Blue Simple Happy Birthday Instagram Post (3).png" 
+                     alt="Template" class="template-image" onload="analyzeImage()">
+                <div id="testSquare" class="test-square"></div>
+            </div>
+        </div>
+        
+        <div class="measurements">
+            <h3>Image Measurements:</h3>
+            <p><strong>Width:</strong> <span id="imageWidth">Loading...</span>px</p>
+            <p><strong>Height:</strong> <span id="imageHeight">Loading...</span>px</p>
+            <p><strong>Aspect Ratio:</strong> <span id="aspectRatio">Loading...</span></p>
+        </div>
+        
+        <div class="controls">
+            <h3>Adjust Square Position & Size:</h3>
+            <label>Left: <input type="range" id="leftPos" min="0" max="500" value="150" oninput="updateSquare()"></label>
+            <span id="leftValue">150</span>px<br>
+            
+            <label>Top: <input type="range" id="topPos" min="0" max="500" value="150" oninput="updateSquare()"></label>
+            <span id="topValue">150</span>px<br>
+            
+            <label>Size: <input type="range" id="squareSize" min="50" max="300" value="200" oninput="updateSquare()"></label>
+            <span id="sizeValue">200</span>px<br>
+            
+            <button onclick="copySettings()">Copy Settings to Code</button>
+        </div>
+        
+        <div class="measurements">
+            <h3>Current Square Settings:</h3>
+            <p><strong>Position:</strong> Left: <span id="finalLeft">150</span>px, Top: <span id="finalTop">150</span>px</p>
+            <p><strong>Size:</strong> <span id="finalSize">200</span>px × <span id="finalSize2">200</span>px</p>
+            <p><strong>Percentage Position:</strong> Left: <span id="percentLeft">0</span>%, Top: <span id="percentTop">0</span>%</p>
+        </div>
+        
+        <div id="codeOutput" style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 20px 0; display: none;">
+            <h3>Code Settings:</h3>
+            <pre id="codeText"></pre>
+        </div>
+    </div>
+
+    <script>
+        let imgWidth = 0;
+        let imgHeight = 0;
+        
+        function analyzeImage() {
+            const img = document.getElementById('templateImage');
+            imgWidth = img.naturalWidth;
+            imgHeight = img.naturalHeight;
+            
+            document.getElementById('imageWidth').textContent = imgWidth;
+            document.getElementById('imageHeight').textContent = imgHeight;
+            document.getElementById('aspectRatio').textContent = (imgWidth / imgHeight).toFixed(2);
+            
+            // Update slider maximums based on image size
+            const displayWidth = img.clientWidth;
+            const displayHeight = img.clientHeight;
+            const scale = displayWidth / imgWidth;
+            
+            document.getElementById('leftPos').max = displayWidth - 50;
+            document.getElementById('topPos').max = displayHeight - 50;
+            
+            updateSquare();
+        }
+        
+        function updateSquare() {
+            const left = document.getElementById('leftPos').value;
+            const top = document.getElementById('topPos').value;
+            const size = document.getElementById('squareSize').value;
+            
+            const square = document.getElementById('testSquare');
+            square.style.left = left + 'px';
+            square.style.top = top + 'px';
+            square.style.width = size + 'px';
+            square.style.height = size + 'px';
+            
+            // Update display values
+            document.getElementById('leftValue').textContent = left;
+            document.getElementById('topValue').textContent = top;
+            document.getElementById('sizeValue').textContent = size;
+            document.getElementById('finalLeft').textContent = left;
+            document.getElementById('finalTop').textContent = top;
+            document.getElementById('finalSize').textContent = size;
+            document.getElementById('finalSize2').textContent = size;
+            
+            // Calculate percentages for responsive positioning
+            const img = document.getElementById('templateImage');
+            const percentLeft = ((left / img.clientWidth) * 100).toFixed(1);
+            const percentTop = ((top / img.clientHeight) * 100).toFixed(1);
+            
+            document.getElementById('percentLeft').textContent = percentLeft;
+            document.getElementById('percentTop').textContent = percentTop;
+        }
+        
+        function copySettings() {
+            const left = document.getElementById('leftPos').value;
+            const top = document.getElementById('topPos').value;
+            const size = document.getElementById('squareSize').value;
+            const img = document.getElementById('templateImage');
+            
+            // Calculate actual pixel values based on original image size
+            const scale = imgWidth / img.clientWidth;
+            const actualLeft = Math.round(left * scale);
+            const actualTop = Math.round(top * scale);
+            const actualSize = Math.round(size * scale);
+            
+            const code = `// Template Image Measurements:
+// Original Size: ${imgWidth}x${imgHeight}px
+// Square Position: ${actualLeft}px from left, ${actualTop}px from top
+// Square Size: ${actualSize}x${actualSize}px
+
+// Update these values in birthday-maker.js:
+const squareConfig = {
+    left: ${actualLeft},
+    top: ${actualTop},
+    size: ${actualSize},
+    // For percentage-based positioning:
+    leftPercent: ${((actualLeft / imgWidth) * 100).toFixed(1)},
+    topPercent: ${((actualTop / imgHeight) * 100).toFixed(1)}
+};`;
+            
+            document.getElementById('codeText').textContent = code;
+            document.getElementById('codeOutput').style.display = 'block';
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(code).then(() => {
+                alert('Settings copied to clipboard!');
+            });
+        }
+        
+        // Initialize on load
+        window.onload = function() {
+            const img = document.getElementById('templateImage');
+            if (img.complete) {
+                analyzeImage();
+            }
+        };
+    </script>
+</body>
+</html>
